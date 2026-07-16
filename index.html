@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caroline Mills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #211a15;
+    --bg-soft: #2a2118;
+    --ivory: #f4ecdc;
+    --ivory-dim: #cfc4ab;
+    --brick: #b8492f;
+    --mustard: #d9a441;
+    --olive: #6f7a44;
+    --line: rgba(244,236,220,0.14);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--mustard);
+  }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* Beadwork divider — abstract triangle strip, referencing Pokot beaded-collar geometry */
+  .bead-divider{
+    width:100%;
+    height:14px;
+    display:block;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(33,26,21,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:66px;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .nav-mark span{ color:var(--mustard); }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--ivory-dim);
+    transition:color 0.2s ease;
+    padding:6px 0;
+    border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{
+    color:var(--mustard);
+    border-bottom-color:var(--mustard);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:88px 0 64px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{ margin-bottom:18px; }
+  .hero-copy h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.05;
+    margin-bottom:20px;
+  }
+  .hero-copy h1 em{
+    font-style:italic;
+    color:var(--brick);
+    -webkit-text-fill-color:var(--mustard);
+  }
+  .hero-copy p.lede{
+    font-size:1.08rem;
+    color:var(--ivory-dim);
+    max-width:46ch;
+    margin-bottom:28px;
+  }
+  .hero-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:32px;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:7px 14px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    color:var(--ivory-dim);
+  }
+  .hero-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--bg);
+    background:var(--mustard);
+    padding:14px 26px;
+    border-radius:2px;
+    text-decoration:none;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .hero-cta:hover{
+    background:var(--ivory);
+    transform:translateY(-2px);
+  }
+
+  .hero-portrait{
+    position:relative;
+  }
+  .portrait-frame{
+    position:relative;
+    border:1px solid var(--line);
+    padding:14px;
+  }
+  .portrait-frame::before{
+    content:"";
+    position:absolute;
+    top:-1px; left:-1px; right:-1px; bottom:-1px;
+    border:1px solid var(--mustard);
+    transform:translate(10px,10px);
+    z-index:-1;
+  }
+  .portrait-frame img{
+    width:100%;
+    display:block;
+    filter:saturate(0.92) contrast(1.03);
+  }
+  .portrait-caption{
+    margin-top:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ivory-dim);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* ===== SECTION SCAFFOLDING ===== */
+  section{ padding:76px 0; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem, 3vw, 2.2rem);
+  }
+  .section-head .eyebrow{ margin-bottom:8px; display:block; }
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.7fr 1.3fr;
+    gap:48px;
+  }
+  .about-grid p{
+    color:var(--ivory-dim);
+    font-size:1.02rem;
+    margin-bottom:18px;
+    max-width:60ch;
+  }
+  .about-grid p strong{
+    color:var(--ivory);
+    font-weight:500;
+  }
+  .stat-block{
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+  .stat-block dl{
+    display:grid;
+    gap:20px;
+  }
+  .stat-block dt{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--mustard);
+    margin-bottom:4px;
+  }
+  .stat-block dd{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.05rem;
+  }
+
+  /* ===== TIMELINE / CURRENTLY LEARNING ===== */
+  .learn-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .learn-card{
+    background:var(--bg);
+    padding:32px 28px;
+  }
+  .learn-card .eyebrow{ margin-bottom:14px; display:block; }
+  .learn-card h3{
+    font-size:1.2rem;
+    margin-bottom:10px;
+  }
+  .learn-card p{
+    color:var(--ivory-dim);
+    font-size:0.95rem;
+  }
+  .progress-track{
+    margin-top:20px;
+    height:4px;
+    background:var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .progress-fill{
+    position:absolute;
+    top:0; left:0; bottom:0;
+    background:var(--mustard);
+  }
+  .progress-label{
+    margin-top:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ivory-dim);
+  }
+
+  /* ===== INTERESTS ===== */
+  .interest-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .interest-card{
+    padding:32px 26px;
+    border:1px solid var(--line);
+    position:relative;
+    transition:border-color 0.2s ease;
+  }
+  .interest-card:hover{ border-color:var(--mustard); }
+  .interest-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    color:var(--olive);
+    letter-spacing:0.08em;
+    display:block;
+    margin-bottom:20px;
+  }
+  .interest-card h3{
+    font-size:1.3rem;
+    margin-bottom:10px;
+  }
+  .interest-card p{
+    color:var(--ivory-dim);
+    font-size:0.94rem;
+  }
+
+  /* ===== FOOTER / CONTACT ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:56px 0 40px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  footer h2{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    max-width:14ch;
+  }
+  .footer-links{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    text-align:right;
+  }
+  .footer-links a{
+    text-decoration:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+    color:var(--ivory-dim);
+    border-bottom:1px solid transparent;
+  }
+  .footer-links a:hover{ color:var(--mustard); border-bottom-color:var(--mustard); }
+  .footer-base{
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ivory-dim);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-portrait{ order:-1; max-width:340px; margin:0 auto; }
+    .about-grid{ grid-template-columns:1fr; }
+    .learn-grid{ grid-template-columns:1fr; }
+    .interest-grid{ grid-template-columns:1fr; }
+    .nav-links{ display:none; }
+    footer .footer-grid{ flex-direction:column; align-items:flex-start; }
+    .footer-links{ text-align:left; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">Caroline <span>Mills</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#interests">Off the Clock</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<svg class="bead-divider" viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="beadTop" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#211a15"/>
+      <polygon points="0,14 7,0 14,14" fill="#b8492f"/>
+      <polygon points="0,14 7,7 14,14" fill="#d9a441"/>
+    </pattern>
+  </defs>
+  <rect width="200" height="14" fill="url(#beadTop)"/>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Nairobi, Kenya · Est. West Pokot</span>
+      <h1>Caroline Mills — steady hands, <em>curious mind.</em></h1>
+      <p class="lede"><strong>Administrator at Starling Technologies Ltd</strong>, keeping the everyday details in order while building new technical skills one course, one commit at a time.</p>
+      <div class="hero-tags">
+        <span class="tag">JKUAT · Dip. IT</span>
+        <span class="tag">Starling Technologies</span>
+        <span class="tag">Learning Git &amp; GitHub</span>
+        <span class="tag">Coursera Certifications</span>
+      </div>
+      <a class="hero-cta" href="#contact">Get in touch →</a>
+    </div>
+    <div class="hero-portrait">
+      <div class="portrait-frame">
+        <img src="caroline.jpg" alt="Portrait of Caroline Mills">
+      </div>
+      <div class="portrait-caption">
+        <span>C. Mills</span>
+        <span>Nairobi, KE</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">01 — Background</span>
+        <h2>Raised in the highlands, working in the city.</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Caroline was <strong>born and raised in West Pokot</strong>, in Kenya's northwestern highlands, before moving to pursue her studies and career in Nairobi. That upbringing — practical, close-knit, and grounded — still shapes how she works today.</p>
+        <p>She holds a <strong>Diploma in Information Technology from Jomo Kenyatta University of Agriculture and Technology (JKUAT)</strong>, where she first got comfortable with the systems and structure behind the screens. She now works as an <strong>Administrator at Starling Technologies Ltd</strong>, keeping operations running smoothly for the team.</p>
+        <p>Outside the office, she's usually found <strong>testing a new recipe, planning the next hike, or simply enjoying a good meal</strong> with people she loves — and lately, chipping away at a growing list of <strong>Coursera certifications</strong> while learning to work confidently with <strong>Git and GitHub</strong>.</p>
+      </div>
+      <div class="stat-block">
+        <dl>
+          <div>
+            <dt>Hometown</dt>
+            <dd>West Pokot County, Kenya</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Nairobi, Kenya</dd>
+          </div>
+          <div>
+            <dt>Education</dt>
+            <dd>Diploma in Information Technology, JKUAT</dd>
+          </div>
+          <div>
+            <dt>Currently</dt>
+            <dd>Administrator, Starling Technologies Ltd</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="bead-divider" viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="beadMid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#211a15"/>
+      <polygon points="0,0 7,14 14,0" fill="#6f7a44"/>
+      <polygon points="0,0 7,7 14,0" fill="#f4ecdc" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="200" height="14" fill="url(#beadMid)"/>
+</svg>
+
+<section id="learning" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">02 — In Progress</span>
+        <h2>Currently building new skills.</h2>
+      </div>
+    </div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <span class="eyebrow">Version Control</span>
+        <h3>Git &amp; GitHub</h3>
+        <p>Learning to track changes, branch, and collaborate on code the way development teams actually work — building on years of exposure at Starling Technologies.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:55%;"></div></div>
+        <div class="progress-label">Actively learning</div>
+      </div>
+      <div class="learn-card">
+        <span class="eyebrow">Online Study</span>
+        <h3>Coursera Certifications</h3>
+        <p>Working through a set of professional certifications on Coursera to sharpen her IT and administrative skill set alongside her day-to-day role.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:65%;"></div></div>
+        <div class="progress-label">In progress</div>
+      </div>
+      <div class="learn-card">
+        <span class="eyebrow">Foundation</span>
+        <h3>Diploma in IT — JKUAT</h3>
+        <p>Completed at Jomo Kenyatta University of Agriculture and Technology, giving her the technical grounding she now builds on daily.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+        <div class="progress-label">Completed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">03 — Off the Clock</span>
+        <h2>What fills the rest of the week.</h2>
+      </div>
+    </div>
+    <div class="interest-grid">
+      <div class="interest-card">
+        <span class="interest-num">Kitchen</span>
+        <h3>Cooking</h3>
+        <p>Trying out new recipes and putting her own spin on familiar ones — cooking is where Caroline slows down and gets creative.</p>
+      </div>
+      <div class="interest-card">
+        <span class="interest-num">Trail</span>
+        <h3>Hiking</h3>
+        <p>Drawn to the outdoors, with a soft spot for trails that trade the city noise for open air and a good view.</p>
+      </div>
+      <div class="interest-card">
+        <span class="interest-num">Table</span>
+        <h3>Good Food</h3>
+        <p>An honest love for eating well — discovering new spots, favourite dishes, and the company that comes with a good meal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="bead-divider" viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="beadBot" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#211a15"/>
+      <polygon points="0,14 7,0 14,14" fill="#d9a441"/>
+      <polygon points="0,14 7,7 14,14" fill="#b8492f"/>
+    </pattern>
+  </defs>
+  <rect width="200" height="14" fill="url(#beadBot)"/>
+</svg>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <h2>Let's connect.</h2>
+      <div class="footer-links">
+        <a href="mailto:carolinemills@example.com">carolinemills@example.com</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Caroline Mills · Nairobi, Kenya</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
