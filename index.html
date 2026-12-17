@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #1c1313;
-    --bg-soft: #251818;
-    --ivory: #f4ece2;
-    --ivory-dim: #cdb9b3;
-    --maroon: #8c1c3f;
-    --maroon-deep: #5c0f28;
-    --gold: #c9a44c;
-    --line: rgba(244,236,220,0.14);
+    --bg: #0a1628;
+    --bg-soft: #0f2340;
+    --ivory: #e9f2fc;
+    --ivory-dim: #a6bdd8;
+    --accent: #4a97e8;
+    --accent-deep: #123a6b;
+    --light: #8fd0f7;
+    --line: rgba(190,215,245,0.16);
   }
 
   *{ margin:0; padding:0; box-sizing:border-box; }
@@ -31,41 +31,30 @@
     overflow-x:hidden;
   }
 
-  h1,h2,h3{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
 
   .eyebrow{
     font-family:'JetBrains Mono', monospace;
-    font-size:0.72rem;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    color:var(--maroon);
+    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--accent);
   }
 
   a{ color:inherit; }
 
-  .wrap{
-    max-width:1080px;
-    margin:0 auto;
-    padding:0 32px;
-  }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
 
-  /* Beadwork divider — abstract triangle strip, referencing Pokot beaded-collar geometry */
   .bead-divider{ width:100%; height:14px; display:block; }
 
   /* ===== NAV ===== */
   nav{
     position:sticky; top:0; z-index:50;
-    background:rgba(28,19,19,0.88);
+    background:rgba(10,22,40,0.88);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
   nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:66px; }
   .nav-mark{ font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; letter-spacing:0.02em; }
-  .nav-mark span{ color:var(--maroon); }
+  .nav-mark span{ color:var(--accent); }
   .nav-links{
     display:flex; gap:24px; list-style:none;
     font-family:'JetBrains Mono', monospace; font-size:0.7rem;
@@ -75,14 +64,14 @@
     text-decoration:none; color:var(--ivory-dim);
     transition:color 0.2s ease; padding:6px 0; border-bottom:1px solid transparent;
   }
-  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--gold); border-bottom-color:var(--gold); }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--light); border-bottom-color:var(--light); }
 
   /* ===== HERO ===== */
   .hero{ padding:84px 0 60px; position:relative; }
   .hero .wrap{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
   .hero-copy .eyebrow{ margin-bottom:18px; display:block; }
   .hero-copy h1{ font-size:clamp(2.1rem, 4.4vw, 3.2rem); line-height:1.08; margin-bottom:20px; }
-  .hero-copy h1 em{ font-style:italic; color:var(--maroon); }
+  .hero-copy h1 em{ font-style:italic; color:var(--accent); }
   .hero-copy p.lede{ font-size:1.06rem; color:var(--ivory-dim); max-width:50ch; margin-bottom:28px; }
   .hero-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:32px; }
   .tag{
@@ -94,17 +83,17 @@
     display:inline-flex; align-items:center; gap:10px;
     font-family:'JetBrains Mono', monospace; font-size:0.78rem;
     letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--ivory); background:var(--maroon);
+    color:#fff; background:#2a6fc4;
     padding:14px 26px; border-radius:2px; text-decoration:none;
     transition:background 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
-  .hero-cta:hover{ background:var(--ivory); color:var(--maroon-deep); transform:translateY(-2px); }
+  .hero-cta:hover{ background:var(--ivory); color:var(--accent-deep); transform:translateY(-2px); }
 
   .hero-portrait{ position:relative; }
   .portrait-frame{ position:relative; border:1px solid var(--line); padding:14px; }
   .portrait-frame::before{
     content:""; position:absolute; top:-1px; left:-1px; right:-1px; bottom:-1px;
-    border:1px solid var(--maroon); transform:translate(10px,10px); z-index:-1;
+    border:1px solid var(--accent); transform:translate(10px,10px); z-index:-1;
   }
   .portrait-frame img{ width:100%; display:block; filter:saturate(0.92) contrast(1.03); }
   .portrait-caption{
@@ -113,7 +102,7 @@
     display:flex; justify-content:space-between;
   }
 
-  /* ===== SECTION SCAFFOLDING ===== */
+  /* ===== SECTIONS ===== */
   section{ padding:72px 0; }
   .section-head{ margin-bottom:44px; }
   .section-head h2{ font-size:clamp(1.6rem, 2.8vw, 2.1rem); }
@@ -127,25 +116,25 @@
   .stat-block dl{ display:grid; gap:20px; }
   .stat-block dt{
     font-family:'JetBrains Mono', monospace; font-size:0.68rem;
-    letter-spacing:0.08em; text-transform:uppercase; color:var(--maroon); margin-bottom:4px;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-bottom:4px;
   }
   .stat-block dd{ font-family:'Fraunces', serif; font-weight:500; font-size:1.02rem; }
 
-  /* ===== EXPERIENCE TIMELINE ===== */
+  /* ===== EXPERIENCE ===== */
   .timeline{ border-top:1px solid var(--line); }
   .timeline-item{
     display:grid; grid-template-columns:180px 1fr; gap:32px;
     padding:30px 0; border-bottom:1px solid var(--line);
   }
-  .timeline-date{ font-family:'JetBrains Mono', monospace; font-size:0.74rem; color:var(--maroon); letter-spacing:0.04em; }
+  .timeline-date{ font-family:'JetBrains Mono', monospace; font-size:0.74rem; color:var(--accent); letter-spacing:0.04em; }
   .timeline-role h3{ font-size:1.18rem; margin-bottom:3px; }
   .timeline-org{
-    font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--gold);
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--light);
     text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:14px;
   }
   .timeline-role ul{ list-style:none; display:grid; gap:7px; }
   .timeline-role li{ color:var(--ivory-dim); font-size:0.92rem; padding-left:16px; position:relative; }
-  .timeline-role li::before{ content:"–"; position:absolute; left:0; color:var(--maroon); }
+  .timeline-role li::before{ content:"–"; position:absolute; left:0; color:var(--accent); }
 
   /* ===== SKILLS ===== */
   .skills-cloud{ display:flex; flex-wrap:wrap; gap:12px; }
@@ -154,33 +143,41 @@
     letter-spacing:0.03em; padding:10px 18px; border:1px solid var(--line);
     color:var(--ivory-dim); transition:border-color 0.2s ease, color 0.2s ease;
   }
-  .tag-lg:hover{ border-color:var(--maroon); color:var(--ivory); }
+  .tag-lg:hover{ border-color:var(--accent); color:var(--ivory); }
 
-  /* ===== LEARNING ===== */
+  /* ===== LEARNING & CERTIFICATIONS ===== */
   .learn-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .learn-card{ background:var(--bg); padding:32px 28px; }
+  .learn-card{ background:var(--bg); padding:32px 28px; display:flex; flex-direction:column; }
   .learn-card .eyebrow{ margin-bottom:14px; display:block; }
   .learn-card h3{ font-size:1.15rem; margin-bottom:10px; }
   .learn-card p{ color:var(--ivory-dim); font-size:0.94rem; }
-  .progress-track{ margin-top:20px; height:4px; background:var(--line); position:relative; overflow:hidden; }
-  .progress-fill{ position:absolute; top:0; left:0; bottom:0; background:var(--maroon); }
+  .cert-meta{
+    margin-top:auto; padding-top:20px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
+  }
+  .cert-meta span{ color:var(--ivory-dim); }
+  .cert-meta a{ color:var(--light); text-decoration:none; border-bottom:1px solid transparent; }
+  .cert-meta a:hover, .cert-meta a:focus-visible{ border-bottom-color:var(--light); }
+  .progress-track{ margin-top:auto; height:4px; background:var(--line); position:relative; overflow:hidden; }
+  .progress-fill{ position:absolute; top:0; left:0; bottom:0; background:var(--accent); }
   .progress-label{
     margin-top:8px; font-family:'JetBrains Mono', monospace; font-size:0.65rem;
     letter-spacing:0.06em; text-transform:uppercase; color:var(--ivory-dim);
   }
+  .learn-card .progress-track{ margin-top:20px; }
 
   /* ===== INTERESTS ===== */
   .interest-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
   .interest-card{ padding:32px 26px; border:1px solid var(--line); position:relative; transition:border-color 0.2s ease; }
-  .interest-card:hover{ border-color:var(--maroon); }
+  .interest-card:hover{ border-color:var(--accent); }
   .interest-num{
-    font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--gold);
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--light);
     letter-spacing:0.08em; display:block; margin-bottom:20px;
   }
   .interest-card h3{ font-size:1.28rem; margin-bottom:10px; }
   .interest-card p{ color:var(--ivory-dim); font-size:0.94rem; }
 
-  /* ===== FOOTER / CONTACT ===== */
+  /* ===== FOOTER ===== */
   footer{ border-top:1px solid var(--line); padding:56px 0 40px; }
   .footer-grid{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; }
   footer h2{ font-size:clamp(1.7rem, 3.6vw, 2.4rem); max-width:16ch; }
@@ -189,7 +186,7 @@
     text-decoration:none; font-family:'JetBrains Mono', monospace; font-size:0.85rem;
     letter-spacing:0.03em; color:var(--ivory-dim); border-bottom:1px solid transparent;
   }
-  .footer-links a:hover{ color:var(--gold); border-bottom-color:var(--gold); }
+  .footer-links a:hover{ color:var(--light); border-bottom-color:var(--light); }
   .footer-base{
     margin-top:40px; padding-top:20px; border-top:1px solid var(--line);
     display:flex; justify-content:space-between; font-family:'JetBrains Mono', monospace;
@@ -201,9 +198,7 @@
   @media (max-width: 860px){
     .hero .wrap{ grid-template-columns:1fr; }
     .hero-portrait{ order:-1; max-width:340px; margin:0 auto; }
-    .about-grid{ grid-template-columns:1fr; }
-    .learn-grid{ grid-template-columns:1fr; }
-    .interest-grid{ grid-template-columns:1fr; }
+    .about-grid, .learn-grid, .interest-grid{ grid-template-columns:1fr; }
     .timeline-item{ grid-template-columns:1fr; gap:8px; }
     .nav-links{ display:none; }
     footer .footer-grid{ flex-direction:column; align-items:flex-start; }
@@ -225,7 +220,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#learning">Learning</a></li>
+      <li><a href="#learning">Certifications</a></li>
       <li><a href="#interests">Off the Clock</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -235,9 +230,9 @@
 <svg class="bead-divider" viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <pattern id="beadTop" width="14" height="14" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" fill="#1c1313"/>
-      <polygon points="0,14 7,0 14,14" fill="#8c1c3f"/>
-      <polygon points="0,14 7,7 14,14" fill="#c9a44c"/>
+      <rect width="14" height="14" fill="#0a1628"/>
+      <polygon points="0,14 7,0 14,14" fill="#2a6fc4"/>
+      <polygon points="0,14 7,7 14,14" fill="#8fd0f7"/>
     </pattern>
   </defs>
   <rect width="200" height="14" fill="url(#beadTop)"/>
@@ -252,7 +247,7 @@
       <div class="hero-tags">
         <span class="tag">JKUAT · Dip. IT</span>
         <span class="tag">Starling Technologies</span>
-        <span class="tag">Google IT Support · In Progress</span>
+        <span class="tag">Google IT Support · Certified</span>
         <span class="tag">IT Ops &amp; Admin</span>
       </div>
       <a class="hero-cta" href="#contact">Get in touch →</a>
@@ -277,13 +272,13 @@
     </div>
     <div class="about-grid">
       <div>
-        <p>Caroline was <strong>born and raised in West Pokot</strong>, in Kenya's northwestern highlands, before moving to pursue her studies and career further afield — including several years working in Juba, South Sudan.</p>
-        <p>She holds a <strong>Diploma in Information Technology from Jomo Kenyatta University of Agriculture and Technology (JKUAT)</strong>, and is a <strong>proactive Administrator who loves solving problems</strong> — whether that means fixing a technical glitch or helping a client get exactly what they need.</p>
+        <p>Caroline was <strong>born in West Pokot</strong>, in Kenya's northwestern highlands, and <strong>raised in Nairobi</strong>, before her studies and career took her further afield — including several years working in Juba, South Sudan.</p>
+        <p>She holds a <strong>Diploma in Information Technology from Jomo Kenyatta University of Agriculture and Technology (JKUAT)</strong> and the <strong>Google IT Support Professional Certificate</strong>, and is a <strong>proactive Administrator who loves solving problems</strong> — whether that means fixing a technical glitch or helping a client get exactly what they need.</p>
         <p>Her experience connects IT support with everyday business operations, letting her manage systems smoothly while keeping project workflows organized. She's always eager to learn, and is constantly building on her technical skills to keep operations running flawlessly.</p>
       </div>
       <div class="stat-block">
         <dl>
-          <div><dt>Hometown</dt><dd>West Pokot County, Kenya</dd></div>
+          <div><dt>Born in</dt><dd>West Pokot County, Kenya</dd></div>
           <div><dt>Based in</dt><dd>Nairobi, Kenya</dd></div>
           <div><dt>Education</dt><dd>Diploma in IT, JKUAT — 2018</dd></div>
           <div><dt>Currently</dt><dd>Admin, Starling Technologies LTD</dd></div>
@@ -296,9 +291,9 @@
 <svg class="bead-divider" viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <pattern id="beadMid" width="14" height="14" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" fill="#1c1313"/>
-      <polygon points="0,0 7,14 14,0" fill="#5c0f28"/>
-      <polygon points="0,0 7,7 14,0" fill="#f4ece2" opacity="0.2"/>
+      <rect width="14" height="14" fill="#0a1628"/>
+      <polygon points="0,0 7,14 14,0" fill="#123a6b"/>
+      <polygon points="0,0 7,7 14,0" fill="#e9f2fc" opacity="0.2"/>
     </pattern>
   </defs>
   <rect width="200" height="14" fill="url(#beadMid)"/>
@@ -411,9 +406,9 @@
 <svg class="bead-divider" viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <pattern id="beadMid2" width="14" height="14" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" fill="#1c1313"/>
-      <polygon points="0,0 7,14 14,0" fill="#c9a44c"/>
-      <polygon points="0,0 7,7 14,0" fill="#8c1c3f" opacity="0.5"/>
+      <rect width="14" height="14" fill="#0a1628"/>
+      <polygon points="0,0 7,14 14,0" fill="#8fd0f7"/>
+      <polygon points="0,0 7,7 14,0" fill="#2a6fc4" opacity="0.5"/>
     </pattern>
   </defs>
   <rect width="200" height="14" fill="url(#beadMid2)"/>
@@ -422,16 +417,33 @@
 <section id="learning" style="background:var(--bg-soft);">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">04 — In Progress</span>
-      <h2>Currently building new skills.</h2>
+      <span class="eyebrow">04 — Certifications</span>
+      <h2>Learning that's verified.</h2>
     </div>
     <div class="learn-grid">
       <div class="learn-card">
-        <span class="eyebrow">Certification</span>
-        <h3>Google IT Support Professional Certificate</h3>
-        <p>Coursera, 2024/2025 — deepening her IT support fundamentals alongside her day-to-day role.</p>
-        <div class="progress-track"><div class="progress-fill" style="width:65%;"></div></div>
-        <div class="progress-label">In progress</div>
+        <span class="eyebrow">Professional Certificate</span>
+        <h3>Google IT Support</h3>
+        <p>Six-course program covering technical support, networking, operating systems, system administration, IT security, and job search.</p>
+        <div class="cert-meta"><span>Coursera · Oct 2026</span><a href="https://coursera.org/verify/professional-cert/GKQ3QBOFQ985">Verify →</a></div>
+      </div>
+      <div class="learn-card">
+        <span class="eyebrow">Project Certificate</span>
+        <h3>Build a Computer Vision App with Azure Cognitive Services</h3>
+        <p>Hands-on project from Microsoft building an image-analysis app on Azure.</p>
+        <div class="cert-meta"><span>Microsoft · Oct 2026</span><a href="https://coursera.org/verify/4GEMOZVL2H5J">Verify →</a></div>
+      </div>
+      <div class="learn-card">
+        <span class="eyebrow">Project Certificate</span>
+        <h3>Create a Website Using WordPress</h3>
+        <p>Built and launched a WordPress site using free hosting and a sub-domain.</p>
+        <div class="cert-meta"><span>Coursera · May 2023</span><a href="https://coursera.org/verify/XF3HMSJGRRYL">Verify →</a></div>
+      </div>
+      <div class="learn-card">
+        <span class="eyebrow">Project Certificate</span>
+        <h3>Basic Game Development with Levels using Scratch</h3>
+        <p>Designed a multi-level game in Scratch, practising core programming logic.</p>
+        <div class="cert-meta"><span>Coursera · May 2023</span><a href="https://coursera.org/verify/JWH5DXMG76BE">Verify →</a></div>
       </div>
       <div class="learn-card">
         <span class="eyebrow">Version Control</span>
@@ -480,9 +492,9 @@
 <svg class="bead-divider" viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <pattern id="beadBot" width="14" height="14" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" fill="#1c1313"/>
-      <polygon points="0,14 7,0 14,14" fill="#c9a44c"/>
-      <polygon points="0,14 7,7 14,14" fill="#8c1c3f"/>
+      <rect width="14" height="14" fill="#0a1628"/>
+      <polygon points="0,14 7,0 14,14" fill="#8fd0f7"/>
+      <polygon points="0,14 7,7 14,14" fill="#2a6fc4"/>
     </pattern>
   </defs>
   <rect width="200" height="14" fill="url(#beadBot)"/>
